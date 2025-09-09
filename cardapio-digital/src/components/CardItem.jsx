@@ -1,14 +1,17 @@
 // src/components/CardItem.js
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { TouchableOpacity, View, Text, Image, StyleSheet } from 'react-native';
 
-export default function CardItem({ item }) {
+export default function CardItem({ item, onPress }) {
   return (
-    <View style={styles.card}>
-      <Image source={item.imagem} style={styles.image} />
+    <TouchableOpacity onPress={onPress} activeOpacity={0.7} style={styles.card}>
+      <Image
+        source={typeof item.imagem === 'string' ? { uri: item.imagem } : item.imagem}
+        style={styles.image}
+      />
       <View style={styles.info}>
         <Text style={styles.nome}>{item.nome}</Text>
-        <Text>{item.descricao}</Text>
+        <Text numberOfLines={2}>{item.descricao}</Text>
         <Text style={styles.preco}>R$ {item.preco.toFixed(2)}</Text>
         {item.alergicos && (
           <Text style={styles.alergicos}>
@@ -16,7 +19,7 @@ export default function CardItem({ item }) {
           </Text>
         )}
       </View>
-    </View>
+    </TouchableOpacity>
   );
 }
 

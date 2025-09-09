@@ -18,7 +18,7 @@ export function AppNavigation() {
         <Stack.Screen
           name="Categoria"
           component={CategoriaProduto}
-          options={({ route }) => ({title: route.params.categoria.toUpperCase()})}
+          options={{ headerShown: false }}
         />
       </Stack.Navigator>
     </NavigationContainer>
